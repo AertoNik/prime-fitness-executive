@@ -89,6 +89,82 @@ nav .active .ico{color:var(--gold)}
 input,select,textarea{display:block;width:100%;font:16px Arial;padding:11px;border:1px solid #b6b3ab;box-shadow:inset 0 2px 4px #0001;border-radius:4px;background:#fffefa;color:#17191d;margin-top:5px}
 label{font-size:14px;font-weight:600}
 dialog{width:min(92%,540px);color:inherit;max-height:86dvh}
+/* Подготовка к программе */
+dialog.programSetup{padding:0;width:min(94vw,980px);height:min(91dvh,825px);max-height:94dvh;overflow:hidden}
+.programSetup[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.programSetup [hidden],#planHint:empty{display:none}
+.setupHead,.setupFooter{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 23px}
+.setupHead{color:var(--paper);background:linear-gradient(92deg,#10100ff7 10%,#141413df 45%,#17171766),var(--office) center 45% /cover}
+.setupHead small{color:var(--gold)}.setupHead h2{font-size:30px;margin-top:4px}
+.closeSetup{background:var(--charcoal);border-color:#88857c;color:white;text-shadow:none;font:24px/1 Arial;min-height:34px;width:35px;padding:0;flex:none;box-shadow:none}
+.setupScroll{position:relative;display:grid;grid-template-columns:1.05fr 1fr;min-height:0;overscroll-behavior:contain}
+.setupChoices,.setupPlan{min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#bab5ad transparent;padding:21px 23px}
+.setupPlan{background:#f6f4ef;border-left:1px solid #c7c3bb}
+.setupPlan .between{gap:5px}.setupPlan .muted{margin-top:6px}
+.setupChoices{display:flex;flex-direction:column;gap:12px}
+.setupChoices>*{flex-shrink:0}
+.programSetup p{font-size:13px;line-height:1.42}
+#level{border:0;padding:0;margin:0;min-width:0}
+#level legend{font-weight:bold;font-size:16px;padding:0 0 10px}
+.levelChoices,.partLabels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.levelChoices label{position:relative;cursor:pointer}
+.levelChoices input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.levelChoices input:focus-visible+span{outline:3px solid var(--bronze);outline-offset:2px}
+.levelChoices span{display:grid;text-align:center;gap:4px;padding:11px 3px;background:var(--steel);font:600 13px Arial;border-radius:6px;box-shadow:var(--shadow),inset 0 1px #fff;color:#322e29;border:1px solid #aaa69e}
+.levelChoices strong{font-size:16px}.levelChoices em{font:13px Arial}
+.levelChoices input:checked+span{color:white;background:var(--charcoal);border-color:#272624;box-shadow:0 2px 4px #2b231c40,inset 0 1px #666}
+.levelChoices input:checked+span em{color:var(--gold)}
+#timeParts{border-block:1px solid #ccc7be;padding:12px 0 10px}
+.partsBar{display:flex;height:7px;border-radius:3px;overflow:hidden}
+.partsBar i,.partLabels span:before{background:#292822}
+.partsBar i:nth-child(2),.partLabels span:nth-child(2):before{background:#af8955}
+.partsBar i:last-child,.partLabels span:last-child:before{background:#989894}
+.partLabels{margin-top:7px;font-size:12px;color:#615b52}
+.partLabels span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:1px;margin-right:6px}
+.partLabels b{display:block;margin:3px 0 0 13px;font:600 17px 'Courier New',monospace;color:#242322}
+#timeParts p{font-size:12px;color:#655f57;margin-top:6px}
+.setupFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.setupFields label,.setupFields>div{min-width:0}
+.setupFields select{padding:9px 6px;font-size:14px;text-overflow:ellipsis;min-height:40px}
+ .setupFields>:last-child:nth-child(odd),.setupFields>label:nth-child(5):has(+[hidden]){grid-column:1/-1}
+.setupChoices #planHint{font-size:13px;padding:8px 10px}
+#kitLine{font-weight:600}
+.summary .exerciseLine{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:3px 8px;font-size:14px}
+.summary .exerciseLine b{max-width:145px;font-size:13px}
+.exerciseLine span{grid-column:1/-1;color:#6f685f;font-size:12px;padding-left:25px}
+.setupPlan .phaseHead{border-bottom:1px solid #af9876;padding-bottom:5px}
+.setupFooter{box-shadow:0 -2px 7px #29231c0b;border-top:1px solid #bbb7ae;background:linear-gradient(#faf9f6,#e2dfd7);padding-block:11px}
+.setupFooter #planEstimate{display:block;color:var(--ink);font:27px var(--serif)}
+.setupFooter button{padding:13px 22px;min-width:130px}
+#firstMove{background:#ece7dd;border-left:3px solid #a78150;padding:8px 11px}
+#firstMove b{display:block;margin-bottom:2px}
+.setupFooter small{display:block}
+.setupFields label{font-size:13px}
+.setupPlan .exerciseLine small{font:12px 'Courier New',monospace;letter-spacing:1px}
+@media(max-width:350px){.setupFooter button{min-width:105px}}
+@media(max-width:800px){
+ dialog.programSetup{width:95vw;height:93dvh}
+ .setupScroll{display:block;overflow:auto}
+ .setupChoices,.setupPlan{overflow:visible;padding:16px}
+ .setupPlan{border-left:0;border-top:1px solid #bfb9af}
+ .setupHead,.setupFooter{padding:12px 16px}
+ .setupHead h2{font-size:24px}.setupHead small,.setupFooter small{font-size:10px}
+ .setupFields select{font-size:16px}
+ .setupFooter #planEstimate{font-size:23px}.setupFooter button{padding:12px}
+}
+@media(max-width:480px){
+ .setupHead,.setupFooter{gap:7px;padding:10px 12px}
+ .setupHead h2{font-size:21px}.setupHead small{letter-spacing:1px}
+ .setupChoices,.setupPlan{padding:13px}.setupChoices{gap:10px}
+ .levelChoices span{font-size:12px}.levelChoices strong{font-size:14px}
+ .setupFields{grid-template-columns:1fr;gap:8px}.setupFooter button{font-size:13px;max-width:55%}
+ .setupFooter small{letter-spacing:.4px}.setupFields select{padding:7px 8px}
+ .summary .exerciseLine b{max-width:110px}
+}
+@media(max-width:355px){
+ .levelChoices span{font-size:11px;padding-inline:1px}.levelChoices strong{font:700 12px Arial;white-space:nowrap}
+ .partLabels{font-size:11px}.setupHead h2{font-size:19px}
+}
 dialog::backdrop{background:#100e0bb5;backdrop-filter:blur(5px)}
 details summary{cursor:pointer}summary:hover{text-decoration:underline}
 a{color:#6c522d}
@@ -166,6 +242,12 @@ a{color:#6c522d}
 @media(min-width:560px) and (max-width:740px){.hero:before{background-size:auto,auto,cover}}
 
 .inSession .menubar{display:none}
+.sessionName small{display:block;margin-top:4px}
+.sessionHint{font-size:14px;color:#61594c;margin-top:9px}
+.sessionNext{font-size:14px;line-height:1.45;border-bottom:1px solid var(--line);padding-bottom:12px}
+.sessionNext small{margin-right:10px;color:#846638}
+.studio .mirror:disabled{opacity:1;cursor:default}
+.studio .mirror:disabled:after{display:none}
 .sessionbar{margin:18px 0}.sessionName{font:22px var(--serif)}
 #elapsed,.remaining{font:600 21px/1.3 'Courier New',monospace}
 .session{display:grid;grid-template-columns:1.1fr 1fr;gap:0 25px;margin:22px 0;align-items:start;grid-template-rows:auto 1fr}
@@ -186,6 +268,7 @@ a{color:#6c522d}
  .sessionbar .sessionName{display:none}.sessionbar button{padding:8px;font-size:13px}
  #elapsed{font-size:16px}.session{display:flex;flex-direction:column;margin:0;gap:10px;align-items:stretch}
  .planTitle{background:none;border:0;padding:0;margin-top:9px}.planTitle h2{margin:2px 0 6px;font-size:24px}.planTitle h3{font-size:14px}
+ .sessionHint{font-size:13px;margin-top:5px}.sessionNext{font-size:13px;padding-bottom:6px}
  .remaining{font-size:16px}.planTitle .between{gap:4px}
  .session .stage canvas{height:36svh;min-height:215px}
  .sessionControls{border-radius:7px;border:1px solid var(--line);gap:12px;padding:10px}
@@ -353,7 +436,11 @@ const exercises=[
 ["Ладонь в колено лёжа","Мышцы живота · стабилизация таза",3,"Лягте на спину. Одна стопа остаётся на полу. Поднимите другое бедро над тазом, согните колено под прямым углом. Голова на коврике.|Подведите ладонь той же стороны к передней поверхности бедра над коленом. На пару секунд слегка надавите ладонью на бедро, а бедром на ладонь. Нога остаётся на месте.|Отпустите давление и опустите руку. Повторите, затем поставьте стопу на пол, отдохните и смените ногу.","Выдох во время мягкого давления, вдох при расслаблении.","Не давите на коленную чашечку, не поднимайте голову. Сохраняйте таз ровным. Если поясница меняет положение, опустите ногу.","Оставьте стопы на коврике и напрягайте живот без давления руками."],
 ["Сгибание с разворотом кисти","Бицепс · сгибатели предплечья",8,"Стопы на ширине таза. Руки по бокам, ладони к бёдрам. Локти рядом с туловищем.|Поднимите одну гантель к плечу. Одновременно плавно разверните предплечье, чтобы ладонь смотрела вверх и затем к плечу.|Медленно опустите гантель, разворачивая ладонь обратно к бедру. Затем смените руку. Каждое сгибание — один повтор.","Выдох при подъёме, вдох при опускании.","Разворачивайте предплечье целиком. Кисть продолжает его линию. Если разворот неприятен, выберите обычный «Молот».","Сначала без веса. Поворачивайте ладонь только в удобном диапазоне."],
 ["Молот по диагонали","Плечевая и плечелучевая мышцы · бицепс",8,"Встаньте ровно. Руки опущены вдоль бёдер, ладони внутрь. Большие пальцы направлены вперёд.|Согните одну руку, направляя большой палец по диагонали к центру груди. Локоть остаётся у бока, плечи на одном уровне.|Плавно верните гантель к бедру и смените руку. Один подъём — один повтор.","Выдох к груди, вдох на обратном пути.","Движется рука. Не поворачивайте грудь, не сгибайте запястье, не поднимайте плечо. Не ударяйте гантелью по груди.","Без веса ведите кисть чуть ближе к середине тела."],
-["Сгибание с паузой на спуске","Бицепсы · контроль опускания",5,"Встаньте ровно, ладони вперёд. Держите локти возле боков. Выберите лёгкий вес.|Согните обе руки, затем медленно опустите их до положения, в котором предплечья параллельны полу.|Замрите на две секунды. Продолжайте дышать. За две секунды плавно опустите кисти к бёдрам, не распрямляя локти рывком.","Выдох при сгибании. Спокойно дышите во время паузы и спуска.","Локти не уходят вперёд. Если для удержания приходится отклоняться назад, отложите гантели.","Без веса. Если пауза некомфортна, выберите обычное сгибание на бицепс."]
+["Сгибание с паузой на спуске","Бицепсы · контроль опускания",5,"Встаньте ровно, ладони вперёд. Держите локти возле боков. Выберите лёгкий вес.|Согните обе руки, затем медленно опустите их до положения, в котором предплечья параллельны полу.|Замрите на две секунды. Продолжайте дышать. За две секунды плавно опустите кисти к бёдрам, не распрямляя локти рывком.","Выдох при сгибании. Спокойно дышите во время паузы и спуска.","Локти не уходят вперёд. Если для удержания приходится отклоняться назад, отложите гантели.","Без веса. Если пауза некомфортна, выберите обычное сгибание на бицепс."],
+["Отжимания с паузой у стены","Грудь · трицепс · передние дельты",8,"Упритесь ладонями в стену чуть шире плеч. Начните близко к стене, поставьте стопы устойчиво. Выстройте голову, туловище и ноги в одну линию.|За три секунды приблизьте грудь к стене. Локти направьте немного вниз и в стороны.|Замрите на секунду, затем за две секунды оттолкнитесь. Сохраните небольшой сгиб в локтях.","Вдох к стене, выдох при отталкивании. В паузе продолжайте дышать.","Не провисайте поясницей, не тянитесь подбородком и не отрывайте пятки. Если легко, немного отступите, сохраняя устойчивость.","Подойдите ближе, сократите глубину движения."],
+["Неглубокий присед у стены","Квадрицепсы · ягодичные мышцы",6,"Лицом к стене, ладони на высоте груди для равновесия. Стопы на ширине таза, пятки остаются на полу.|Немного отведите таз назад и плавно согните колени. Достаточно опуститься на несколько сантиметров. Колени смотрят туда же, куда носки.|Опираясь на всю стопу, выпрямите ноги без рывка. Стена помогает удерживать равновесие.","Вдох при опускании, выдох на подъёме.","Без гантелей. Не опускайтесь глубоко. Если появляется боль в коленях или спине, остановитесь.","Сведите движение к лёгкому сгибанию коленей. В плане можно выбрать «Контроль коленей у стены»."],
+["Подъём гантелей поочерёдно","Передние дельты · стабилизаторы корпуса",10,"Стойте ровно, руки вдоль бёдер, ладони обращены друг к другу. Сначала попробуйте без веса.|Поднимите одну руку перед собой, большой палец сверху. Локоть чуть согнут. Остановитесь ниже плеча, пока шея расслаблена.|Плавно опустите руку. Повторите другой рукой. Каждый подъём считается отдельно.","Выдох при подъёме, вдох при опускании.","Не раскачивайтесь, не отклоняйтесь назад и не поднимайте плечо к уху. Если приходится прогибаться, уберите вес.","Сократите амплитуду и поднимайте руки без веса."],
+["Узкий жим лёжа на полу","Трицепс · грудь · передние дельты",8,"Лягте на коврик, колени согнуты, стопы на полу. Начните без веса. Ладони обращены друг к другу, локти близко к бокам, кисти над локтями.|Выжимайте обе руки над грудью. Сохраняйте прямые запястья и нейтральный хват.|Медленно опустите локти к коврику рядом с туловищем. Не ударяйте ими о пол.","Выдох вверх, вдох при опускании.","Не разводите локти широко и не выгибайте поясницу. Берите гантели, только если можете безопасно лечь и подняться с ними.","Выполните движение без гантелей или выберите узкие отжимания от стены."]
 ]
 const benefits=[
 "Разогревает ноги и тренирует перенос веса перед ходьбой.",
@@ -409,14 +496,18 @@ const benefits=[
 "Позволяет напрягать живот при встречном давлении руки и ноги, сохраняя корпус неподвижным.",
 "Бицепс участвует и в сгибании локтя, и в развороте предплечья ладонью вверх. Здесь оба движения объединены.",
 "Нейтральный хват даёт работу сгибателям локтя без обязательного разворота ладони. Траектория проходит близко к корпусу.",
-"Пауза помогает заметить, когда гантель начинает падать под своим весом, и научиться контролировать спуск."
+"Пауза помогает заметить, когда гантель начинает падать под своим весом, и научиться контролировать спуск.",
+"Медленное опускание и пауза увеличивают время под нагрузкой без дополнительного веса.",
+"Тренирует совместную работу бёдер и ягодиц в небольшой комфортной амплитуде.",
+"Позволяет проработать плечи по очереди даже там, где нет места для разведения рук.",
+"Положение локтей ближе к бокам позволяет акцентировать разгибание рук и требует мало места."
 ]
-const matIds=[4,6,13,29,31,34,35,36,37,38,48,49,50],withWeights=[4,5,9,10,41,42,46,51,52,53],cycles=[7,16,26,38]
+const matIds=[4,6,13,29,31,34,35,36,37,38,48,49,50,57],withWeights=[4,5,9,10,41,42,46,51,52,53,56,57],cycles=[7,16,26,38]
 const crunchId=i=>i===48||i===49
 const crunchNote='При проблемах с позвоночником сначала согласуйте скручивания со специалистом. Без веса, поворотов и рывков. При боли в шее или спине остановитесь.'
 const rowNote='Наклон без опоры нагружает поясницу. При проблемах со спиной сначала согласуйте упражнение и вес со специалистом. 2 × 12 кг — только вариант показа, а не стартовая нагрузка.'
 const hingeId=i=>i===41||i===42,stretchId=i=>i===44||i===45,perSide=i=>hingeId(i)||stretchId(i)||i===50
-const dose=(i,n)=>i===50?'по '+n+' на сторону':stretchId(i)?(n>1?n+' × ':'')+'10 с на сторону':hingeId(i)?'по '+n+' на руку':n+(cycles.includes(i)?' цикл.':' повт.')
+const dose=(i,n)=>i===0?n+' '+(n%10===1&&n%100!==11?'шаг':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'шага':'шагов'):i===50?'по '+n+' на сторону':stretchId(i)?(n>1?n+' × ':'')+'10 с на сторону':hingeId(i)?'по '+n+' на руку':n+(cycles.includes(i)?' цикл.':' повт.')
 const hingeNote='При проблемах со спиной выполняйте наклон только после согласования со специалистом. Начните без веса, опирайтесь на стену. При боли остановитесь.'
 // Номера прошлых движений остаются в журнале. Для выполнения доступны только домашние варианты.
 const replacements={20:32,25:24,27:17,43:4}
@@ -434,45 +525,57 @@ function adaptInventory(d){
 const corePlan={name:'Пресс · контроль корпуса',kind:'core',items:[38,6,35,36,7].map(i=>({i,sets:1,reps:exercises[i][2],rest:45}))}
 const posture={name:'Осанка · шея, лопатки и таз',kind:'posture',items:[1,30,22,21,16,44,7].map(i=>({i,sets:1,reps:exercises[i][2],rest:30}))}
 const item=i=>({i,sets:1,reps:exercises[i][2],rest:90})
-const cycleMs=[3250,4500,4000,4800,4600,4300,9200,6700,4500,4400,7600,7900,4000,7800,4200,3600,7300,7300,7200,4800,5100,5700,5100,5600,5100,4600,6500,8800,5500,5800,4900,5800,4900,4600,5300,8600,9000,9400,6500,8300,8200,4800,4600,5200,14000,14000,5400,5400,5000,6000,6000,9200,8800,7000]
+const cycleMs=[3250,4500,4000,4800,4600,4300,9200,6700,4500,4400,7600,7900,4000,7800,4200,3600,7300,7300,7200,4800,5100,5700,5100,5600,5100,4600,6500,8800,5500,5800,4900,5800,4900,4600,5300,8600,9000,9400,6500,8300,8200,4800,4600,5200,14000,14000,5400,5400,5000,6000,6000,9200,8800,7000,6000,5000,8800,5200]
 const stages=['Разминка','Силовой блок','Корпус','Заминка','Подвижность']
 const stageName=x=>Number.isInteger(x.stage)?stages[x.stage]||'':''
-// Этап, затем движения в формате [номер, отдых после подхода, подходы, повторы].
-const block=(stage,...rows)=>rows.map(([i,rest,sets=1,reps=exercises[i][2]])=>({i,sets,reps,rest,stage}))
+const levels=['Начальный','Средний','Высокий']
+const setText=n=>n+' '+(n%10===1&&n%100!==11?'подход':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?'подхода':'подходов')
+const isProgram=j=>j>=0&&j<programs.length
+const alternating=i=>[0,6,10,11,13,17,18,35,36,37,39,40,51,52,56].includes(i)
+// Движение, повторы, отдых между подходами, пауза до следующего упражнения.
+const block=(stage,...rows)=>rows.map(([i,reps,rest,after])=>({i,sets:1,reps,rest,after,stage}))
 const programs=[
- {name:'BATEMAN FULL BODY',desc:'Всё тело в небольшом пространстве. Тяга, отжимания, ноги, руки и два упражнения на контроль корпуса.',items:[
-  ...block(0,[0,25,1,40],[1,25,1,8],[22,45,1,6]),
-  ...block(1,[46,95],[3,90,2],[47,65],[18,90,2,8],[2,75,1,8],[5,90],[4,90]),
-  ...block(2,[6,70,2],[35,65]),
-  ...block(3,[7,0])
+ {name:'BATEMAN FULL BODY',focus:'Всё тело',desc:'Спина и отжимания с паузой, затем ноги, плечи и бицепс. В конце — жим на коврике или узкие отжимания, затем работа на пресс.',items:[
+  ...block(0,[0,36,10,15],[1,6,10,15],[22,6,10,30]),
+  ...block(1,[46,8,90,75],[54,8,90,75],[47,10,65,55],[18,12,60,55],[56,12,65,60],[51,12,75,75],[4,8,90,75]),
+  ...block(2,[6,8,55,45],[35,8,55,45]),
+  ...block(3,[7,6,8,0])
  ]},
- {name:'BATEMAN AESTHETICS',desc:'Спина и плечи, затем бицепс, трицепс и грудь. В конце — два упражнения на корпус.',items:[
-  ...block(0,[0,25,1,32],[1,25,1,8],[8,45]),
-  ...block(1,[46,95],[14,75,1,6],[10,75,2],[42,90],[4,85]),
-  ...block(2,[13,60,2],[36,60]),
-  ...block(3,[7,0])
+ {name:'BATEMAN AESTHETICS',focus:'Верх тела',desc:'Спина, грудь, плечи и руки. Сгибания с паузой и акцент на трицепс. Два упражнения на пресс завершают силовую часть.',items:[
+  ...block(0,[0,30,10,15],[8,6,10,15],[12,6,10,30]),
+  ...block(1,[46,8,90,75],[9,8,75,65],[42,6,75,75],[53,7,75,65],[57,8,90,75]),
+  ...block(2,[13,8,55,45],[36,8,55,45]),
+  ...block(3,[7,6,8,0])
  ]},
- {name:'BATEMAN RESET',desc:'Лёгкий день без гантелей. Подвижность шеи и плеч, мягкая работа ног и растяжка бедра у стены.',items:[
-  ...block(0,[0,25,1,32],[1,25,1,8]),
-  ...block(4,[30,40],[22,45],[33,45],[17,50,2],[18,50],[40,45]),
-  ...block(3,[45,35],[7,0])
+ {name:'BATEMAN RESET',focus:'Ноги и корпус',desc:'Ноги, ягодицы, лопатки и устойчивость корпуса. Без гантелей. В конце — растяжка сгибателей бедра и спокойное дыхание.',items:[
+  ...block(0,[0,36,10,15],[30,6,10,25]),
+  ...block(1,[47,10,70,55],[33,8,60,50],[17,12,55,50],[2,12,55,55],[11,12,60,55]),
+  ...block(2,[37,8,60,60]),
+  ...block(3,[45,1,15,25],[7,6,8,0])
  ]}
 ]
-function minutes(t){
- const seconds=t.items.reduce((n,x,j)=>{
-  const alternating=[0,6,10,11,13,17,18,35,36,37,39,40,51,52].includes(x.i)
-  const work=cycleMs[x.i]/1000*x.reps*(perSide(x.i)?2:alternating?.5:1)
-  return n+(work+x.rest)*x.sets-(j===t.items.length-1?x.rest:0)
- },0)
- return Math.max(1,Math.round(seconds/60))
+// Интервалы в расчёте совпадают с интервалами в режиме тренировки.
+const nextRest=(x,repeat)=>repeat?x.rest:(x.after??x.rest)
+function timing(t){
+ let work=0,rest=0,change=0,totalSets=0
+ t.items.forEach((x,n)=>{
+  const cyclesPerRep=perSide(x.i)?2:alternating(x.i)?.5:1
+  work+=cycleMs[x.i]*cyclesPerRep*x.reps*x.sets/1000
+  rest+=nextRest(x,true)*(x.sets-1)
+  change+=(x.swap||0)*x.sets+(n<t.items.length-1?nextRest(x,false):0)
+  totalSets+=x.sets
+ })
+ work=Math.round(work)
+ return {work,rest,change,totalSets,total:work+rest+change}
 }
+const mins=sec=>Math.max(1,Math.round(sec/60))
+const minutes=t=>mins(timing(t).total)
 function programTime(j){
- const mins=[true,false].flatMap(one=>[true,false].flatMap(standing=>[0,1,2].map(mode=>minutes(planFor(j,one,standing,mode)))))
- return Math.min(...mins)+'–'+Math.max(...mins)
+ return [1,3].map(n=>minutes(planFor(j,n,j===2))).join('–')
 }
 const safe='При проблемах с позвоночником согласуйте упражнения с врачом или специалистом по реабилитации до начала занятий. При боли сразу остановитесь.'
 const postureNote='Небольшой изгиб поясницы естественен. Эти движения помогают управлять положением таза, головы и лопаток. Они не вправляют позвонки и не гарантируют изменения изгиба позвоночника. При боли, головокружении, онемении или слабости прекратите упражнение и обратитесь к врачу.'
-const guide='Начните с одного подхода без веса и оставляйте запас сил. Отдыхайте дольше таймера, если нужно. После освоения техники добавьте один повтор или второй подход. Между силовыми занятиями оставляйте хотя бы день отдыха.'
+const guide='Подберите нагрузку, при которой последние повторы требуют усилия, но остаётся запас на 2–3 чистых повтора. Сначала меняйте только один параметр — подходы или вес. Между силовыми занятиями оставляйте хотя бы день отдыха.'
 const weightNote='Выбор 3 или 12 кг меняет только показ. Сначала освойте движение без веса. Даже 3 кг могут быть тяжёлыми. Подберите нагрузку со специалистом.'
 const looks=['Костюм с жилетом','Спортивная форма','Графитовый комплект']
 const faceBlocks=['Скулы · I','Губы и щёки','Шея','Челюсть','Скулы · II']
@@ -482,9 +585,9 @@ const key='prime-fitness-executive-v1',fresh=()=>({version:1,p:{...defaults},sou
 const num=(v,l,h)=>Number.isInteger(v)&&v>=l&&v<=h,str=(v,n)=>typeof v=='string'&&v.trim()&&v.length<=n
 function valid(d){
 const date=v=>typeof v=='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&v>='1900-01-01'&&v<=day()&&day(new Date(v+'T12:00'))===v
-const plan=t=>str(t.name,60)&&Array.isArray(t.items)&&num(t.items.length,1,60)&&t.items.every(x=>num(x.i,0,exercises.length-1)&&num(x.sets,1,10)&&num(x.reps,1,100)&&num(x.rest,0,600)&&(x.stage===undefined||num(x.stage,0,stages.length-1)))
+const plan=t=>str(t.name,60)&&Array.isArray(t.items)&&num(t.items.length,1,60)&&t.items.every(x=>num(x.i,0,exercises.length-1)&&num(x.sets,1,10)&&num(x.reps,1,100)&&num(x.rest,0,600)&&(x.stage===undefined||num(x.stage,0,stages.length-1))&&(x.swap===undefined||num(x.swap,0,60))&&(x.after===undefined||num(x.after,0,600)))
 
-const log=h=>(h.kind===undefined||h.kind==='posture'||h.kind==='core')&&plan(h)&&num(h.seconds,0,1e8)&&Array.isArray(h.done)&&h.done.length===h.items.length&&h.done.every((v,i)=>num(v,0,h.items[i].sets))
+const log=h=>(h.level===undefined||num(h.level,1,3))&&(h.firstSide===undefined||h.firstSide===1||h.firstSide===-1)&&(h.kind===undefined||h.kind==='posture'||h.kind==='core')&&plan(h)&&num(h.seconds,0,1e8)&&Array.isArray(h.done)&&h.done.length===h.items.length&&h.done.every((v,i)=>num(v,0,h.items[i].sets))
 let p=d.p,a=d.active
 return (d.faceBlock===undefined||num(d.faceBlock,0,faceBlocks.length-1))&&(d.faceProgress===undefined||Array.isArray(d.faceProgress)&&[3,4,faceBlocks.length].includes(d.faceProgress.length)&&d.faceProgress.every(v=>num(v,0,89999)))&&(d.faceElapsed===undefined||num(d.faceElapsed,0,89999))&&(d.face===undefined||Array.isArray(d.face)&&d.face.every(v=>date(v)||v&&date(v.date)&&num(v.block,0,faceBlocks.length-1)))&&(d.outfit===undefined||num(d.outfit,0,looks.length-1))&&d.version===1&&typeof d.sound=='boolean'&&Object.keys(defaults).every(k=>typeof defaults[k]=='number'?num(p[k],k=='goal'?2:1,{age:120,height:260,goal:3}[k]):str(p[k],500))&&Array.isArray(d.weights)&&d.weights.length&&d.weights.every((w,i)=>date(w.date)&&(!i||w.date>d.weights[i-1].date)&&Number.isFinite(w.value)&&w.value>=20&&w.value<=500)&&Array.isArray(d.custom)&&d.custom.every(plan)&&Array.isArray(d.history)&&d.history.every(h=>log(h)&&date(h.date)&&h.done.some(Boolean)&&typeof h.complete=='boolean')&&(a===null||log(a)&&num(a.pos,0,a.items.length-1)&&num(a.rest,0,600)&&a.done[a.pos]<a.items[a.pos].sets&&a.done.slice(a.pos+1).every(x=>!x))
 }
@@ -495,7 +598,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(data));return true}c
 function beep(){if(!data.sound)return;try{ctx??=new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=740;g.gain.value=.045;g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.07);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.08)}catch{}}
 document.addEventListener('click',e=>{if(e.target.closest('button'))beep()},true)
 function sound(){ $('#audio').innerHTML=B('','data.sound=!data.sound;save();sound()',data.sound?'sound':'mute','square',data.sound?'Отключить звук':'Включить звук')}
-function show(markup){modal.innerHTML='<div class="stack">'+markup+'</div>';modal.showModal();modal.scrollTop=0}
+function show(markup){modal.className='';modal.innerHTML='<div class="stack">'+markup+'</div>';modal.showModal();modal.scrollTop=0}
 const closeBtn=B('Закрыть','modal.close()')
 function head(i){main.style.minHeight='';stopFace();document.body.classList.toggle('inSession',i===6);tab=i;modal.close();stopModel();window.scrollTo(0,0);$('nav').innerHTML=tabs.map((t,j)=>B(t,'go('+j+')',Object.keys(paths)[j],i===j?'active':'')).join('');main.style.animation='none';void main.offsetWidth;main.style.animation=''}
 let featured=0
@@ -513,7 +616,7 @@ function next(){
  const h=data.history.slice().reverse().find(h=>h.complete&&programs.some(p=>p.name===h.name))
  return (programs.findIndex(p=>p.name===h?.name)+1)%programs.length
 }
-const meta=j=>`<div class="meta"><span>${icon('clock')}${programTime(j)} мин</span><span>${icon('gym')}${programs[j].items.length} упр.</span><span>${icon('chart')}${j===2?'Лёгкая':'Начальный'}</span></div>`
+const meta=j=>`<div class="meta"><span>${icon('clock')}${programTime(j)} мин</span><span>${icon('gym')}${programs[j].items.length} упр.</span><span>${icon('chart')}${programs[j].focus}</span></div>`
 const startBtn=j=>B('Начать тренировку','prepare('+j+')','play','big')
 const weekdays='Пн Вт Ср Чт Пт Сб Вс'.split(' ')
 const shifted=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)
@@ -541,33 +644,52 @@ function dashboard(){
  ${tile('date','Активность',B('','go(4)','arrow','square','Статистика'),cells(mon,7))}</div>`
 }
 const getPlan=j=>j===-2?corePlan:j===-1?posture:j<programs.length?programs[j]:data.custom[j-programs.length]
-function planFor(j,one,standing,mode=0,arms=0,abs=0){
- const {name,items}=getPlan(j),steps=[]
+function planFor(j,sets,standing,mode=0,arms=0,abs=0,shoulder=0,legs=0){
+ const {name,items}=getPlan(j),steps=[],preset=isProgram(j)
+ const level=preset&&[1,2,3].includes(sets)?sets:1
  for(const x of items){
   let i=replacements[x.i]??x.i
-  if((j===0||j===1)&&[5,10].includes(i)&&[5,10,51,52,53].includes(arms))i=arms
+  if(preset&&[51,53].includes(i)&&[5,10,51,52,53].includes(arms))i=arms
+  if(preset&&[56,9].includes(i)&&[9,56,14].includes(shoulder))i=shoulder
+  if(preset&&i===47&&legs===55)i=55
   if(!standing&&[0,1,-2].includes(j)&&i===(j===0?35:36)&&[48,49,50].includes(abs))i=abs
-  if(standing)i=({4:j===0||j===1&&mode===0?23:3,6:j===-2?40:16,13:16,29:28,31:16,34:30,35:39,36:26,37:40,38:16,44:45,48:16,49:16,50:39}[i]??i)
-  if(i===46)i=mode===2?46:mode===1?41:32
+  if(j===2&&!standing&&i===11)i=29
+  if(standing)i=({4:j===0?24:3,57:3,6:j===0?26:j===-2?40:16,13:j===1?39:16,29:28,31:16,34:30,35:39,36:26,37:j===2?26:40,38:16,44:45,48:16,49:16,50:39}[i]??i)
+  if(i===46)i=mode===2?46:mode===1?41:preset?21:32
   else if(mode===0&&hingeId(i))i=i===41?32:24
-  steps.push({...x,i,reps:x.i===i?x.reps:exercises[i][2],sets:one?1:x.sets})
+  if(!preset){
+   steps.push({...x,i,reps:x.i===i?x.reps:exercises[i][2]})
+   continue
+  }
+  const targets={3:10,5:10,9:8,10:12,14:8,21:8,24:8,26:5,29:8,32:10,39:10,41:7,42:6,48:4,49:4,50:3,51:12,52:12,53:7,55:6,56:12}
+  let reps=x.i===i?x.reps:targets[i]??exercises[i][2]
+  // Одинаковое число подходов для всех движений. Разминка и дыхание разбиты на короткие серии.
+  if(x.stage===0||i===7){
+   const stride=alternating(i)?2:1
+   reps=Math.ceil(reps/(level*stride))*stride
+  }
+  const swap=perSide(i)?(hingeId(i)?15:10):0
+  steps.push({...x,i,reps,sets:level,swap})
  }
- return j<0?{name,items:steps,kind:getPlan(j).kind}:{name,items:steps}
+ return {name,items:steps,...(preset?{level}:j<0?{kind:getPlan(j).kind}:{})}
 }
 const summary=t=>'<div class="summary">'+t.items.map((x,i)=>{
- const title=stageName(x)
- const heading=title&&title!==stageName(t.items[i-1]||{})?'<div class="phaseHead">'+title+'</div>':''
- const count=perSide(x.i)?dose(x.i,x.reps):x.reps
- const rest=x.rest&&(i<t.items.length-1||x.sets>1)?' · '+x.rest+' с':''
- return heading+`<div class="between line"><div><small>${pad(i+1)}</small>${exercises[x.i][0]}</div><b>${x.sets} × ${count}${rest}</b></div>`
+ const title=stageName(x),heading=title&&title!==stageName(t.items[i-1]||{})?'<div class="phaseHead">'+title+'</div>':''
+ const pauses=[]
+ if(x.swap)pauses.push('смена стороны '+x.swap+' с')
+ if(x.sets>1&&x.rest)pauses.push('отдых '+x.rest+' с')
+ if(i<t.items.length-1&&nextRest(x,false))pauses.push('переход '+nextRest(x,false)+' с')
+ return heading+`<div class="line exerciseLine"><div><small>${pad(i+1)}</small>${exercises[x.i][0]}</div><b>${x.sets} × ${dose(x.i,x.reps)}</b>${pauses.length?'<span>'+pauses.join(' · ')+'</span>':''}</div>`
 }).join('')+'</div>'
 function workouts(){return `<div class="grid programs">${programs.map((t,j)=>`<section class="panel program"><div class="programHead"><div class="eyebrow">Program ${pad(j+1)}</div><h2>${t.name}</h2>${meta(j)}</div>
  <div class="body"><p>${t.desc}</p><div class="actions">${B('Начать','prepare('+j+')','play','dark')+B('Подробнее','details('+j+')')}</div></div></section>`).join('')}</div>
  <div class="panel between shorts"><h2>Короткие занятия</h2><div class="actions">${B('Пресс · 5 мин','prepare(-2)','target')+B('Осанка · 7 мин','openLab(1)','user')+B('Лицо · 90 с','openLab(2)','clock')}</div></div>
  <div class="panel stack" style="margin-top:20px"><h2>Как чередовать занятия</h2>
- <p>Для старта достаточно двух силовых дней. Например, в понедельник — Full Body, в четверг — Aesthetics. В другие дни отдыхайте или выберите лёгкий Reset по самочувствию. Это авторские программы, вдохновлённые дисциплиной Патрика Бейтмана.</p>
- <p>${guide} Время учитывает выбранные упражнения, подходы и паузы. На переходы и дополнительный отдых оставьте запас.</p><p class="note">${safe}</p>
+ <p>Например, в понедельник — Full Body, в четверг — Aesthetics, в субботу после восстановления — Reset. Если тренируетесь дважды в неделю, продолжайте чередовать эти три программы по порядку. Это авторские программы, вдохновлённые дисциплиной Патрика Бейтмана.</p>
+ <p>${guide} На карточке указан диапазон для 1–3 подходов при исходных настройках. При настройке время пересчитывается по выбранным движениям и таймерам.</p><p class="note">${safe}</p>
  <details><summary>Материалы по технике</summary>
+ <p class="line"><a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842" target="_blank" rel="noopener">Mayo Clinic — техника силовых упражнений</a></p>
+ <p class="line"><a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noopener">NHS — неглубокие приседания с опорой</a></p>
  <p class="line"><a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851" target="_blank" rel="noopener">Mayo Clinic — скручивания и давление рукой на колено</a></p>
  <p class="line"><a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/biceps-curl/vid-20084675" target="_blank" rel="noopener">Mayo Clinic — сгибание рук с гантелями</a></p>
  <p class="line"><a href="https://www.southtees.nhs.uk/resources/quads-control-in-standing/" target="_blank" rel="noopener">NHS — контроль коленей стоя</a></p>
@@ -583,28 +705,88 @@ function workouts(){return `<div class="grid programs">${programs.map((t,j)=>`<s
  <p class="line"><a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noopener">NHS — силовые упражнения с опорой и отжимания от стены</a></p>
  <p class="line"><a href="https://www.leedsth.nhs.uk/patients/resources/shoulder-exercises/" target="_blank" rel="noopener">Leeds Teaching Hospitals — упражнения для плеч</a></p>
  <p class="line"><a href="https://orthoinfo.aaos.org/en/recovery/low-back-surgery-exercise-guide/" target="_blank" rel="noopener">AAOS — техника скольжения пяткой и работа мышц живота</a></p><p class="line"><a href="https://www.cuh.nhs.uk/patient-information/knee-exercises/" target="_blank" rel="noopener">Cambridge University Hospitals — сгибание ноги у опоры</a></p></details></div>`}
-function details(j){
- const t=programs[j],plan=planFor(j,true,true,0)
- show(`<h2>${t.name}</h2><p>${t.desc}</p><p class="muted">Старт стоя · около ${minutes(plan)} мин с отдыхом<br>Подходы × повторы · отдых после подхода</p>${summary(plan)}
- ${j===2?'':'<p>Перед началом выберите вариант тяги и сгибания рук. Чтобы добавить скручивания, включите упражнения на коврике и выберите вариант в поле «Пресс на коврике».</p>'}${startBtn(j)+closeBtn}`)
-}
-function chosenPlan(j){
+function details(j){prepare(j,true)}
+function chosenPlan(j,level){
  const option=id=>Number($(id)?.value||0)
- return planFor(j,$('#level')?.selectedIndex===0,$('#floor')?.selectedIndex===0,option('#incline'),option('#armChoice'),option('#absChoice'))
+ return planFor(j,level||option('input[name="level"]:checked')||1,$('#floor')?.selectedIndex===0,option('#incline'),option('#armChoice'),option('#absChoice'),option('#shoulderChoice'),option('#legChoice'))
 }
-const exerciseOptions=ids=>ids.map(i=>'<option value="'+i+'">'+exercises[i][0]+'</option>').join('')
-function prepare(j){
- if(data.active)return show('<h2>Есть незавершённое занятие</h2>'+B('Вернуться','run()')+closeBtn)
+const choiceNames={9:'Подъём в стороны',10:'Молот',14:'Вперёд без веса',47:'Контроль коленей',51:'С разворотом кисти',52:'Молот по диагонали',53:'Пауза на спуске',55:'Мини-присед',56:'Вперёд поочерёдно'}
+const exerciseOptions=ids=>ids.map(i=>'<option value="'+i+'">'+(choiceNames[i]||exercises[i][0])+'</option>').join('')
+function programSetup(j,review){
+ const program=programs[j],upper=j!==2
+ const previous=data.history.slice().reverse().find(h=>h.name===program.name&&h.level&&h.complete)
+ const level=previous?.level||2
+ const field=(title,id,ids)=>`<label>${title}<select id="${id}">${exerciseOptions(ids)}</select></label>`
+ modal.className='programSetup'
+ modal.innerHTML=`<header class="setupHead"><div><small>Program ${pad(j+1)} · ${program.focus}</small><h2>${program.name}</h2></div>
+ <button type="button" class="closeSetup" aria-label="Закрыть" onclick="modal.close()">×</button></header>
+ <div class="setupScroll">
+ <section class="setupChoices">
+ <fieldset id="level"><legend>Уровень тренировки</legend>
+ <div class="levelChoices">${levels.map((l,n)=>`<label><input type="radio" name="level" value="${n+1}" ${level===n+1?'checked':''}><span>${l}<strong>${setText(n+1)}</strong><em id="levelTime${n+1}"></em></span></label>`).join('')}</div></fieldset>
+ <p class="muted" id="levelHelp"></p><p id="firstMove"></p>
+ <div id="timeParts"></div>
+ <div class="setupFields">
+ <label>Положение<select id="floor"><option>Только стоя</option><option ${upper?'selected':''}>${upper?'Стоя и на коврике':'Коврик · мост и пресс'}</option></select></label>
+ ${upper?`<label>Спина<select id="incline"><option value="0">Локтями в стену</option><option value="1">Тяга с опорой</option><option value="2">Тяга двух гантелей</option></select></label>`:''}
+ ${j!==1?field('Ноги','legChoice',[47,55]):''}
+ ${upper?field('Плечи','shoulderChoice',j===0?[56,9,14]:[9,56,14])+field('Бицепс','armChoice',j===0?[51,5,10,52,53]:[53,10,52,51,5]):''}
+ ${upper?`<div id="absOptions">${field('Пресс на коврике','absChoice',[j===0?35:36,50,48,49])}</div>`:''}
+ </div>
+ <p id="kitLine"></p>
+ <p id="planHint" class="note"></p>
+ <p class="muted">Сохраняйте технику и запас в 2–3 повтора. При боли остановитесь. При проблемах со спиной согласуйте нагрузку со специалистом.</p>
+ </section>
+ <section class="setupPlan">
+ <div class="between"><h3>План занятия</h3><small id="planCount"></small></div>
+ <p class="muted">Выполните все подходы одного упражнения, затем переходите к следующему.</p>
+ <div id="preview"></div>
+ </section></div>
+ <footer class="setupFooter"><div aria-live="polite"><small id="activeLevel"></small><strong id="planEstimate"></strong></div>
+ ${data.active?B('Продолжить','run()','play','dark'):B('Начать','begin('+j+')','play','dark')}</footer>`
+ function preview(){
+  const plan=chosenPlan(j),{work,rest,change,total,totalSets}=timing(plan)
+  const has=i=>plan.items.some(x=>x.i===i),mat=$('#floor').selectedIndex===1
+  if(upper)$('#absOptions').hidden=!mat
+  for(let n=1;n<=3;n++)$('#levelTime'+n).textContent='≈ '+minutes(chosenPlan(j,n))+' мин'
+  $('#firstMove').innerHTML='<b>Сначала — марш у стены · '+plan.level+' × '+dose(0,plan.items[0].reps)+'</b>Поставьте ладони на стену. Шагайте на месте, считая каждый шаг. После серии нажмите «Готово».'
+  $('#planCount').textContent=plan.items.length+' упр. · '+setText(totalSets)
+  $('#preview').innerHTML=summary(plan)
+  $('#activeLevel').textContent=levels[plan.level-1]+' · '+setText(plan.level)
+  $('#planEstimate').textContent='≈ '+mins(total)+' мин'
+  $('#levelHelp').textContent=setText(plan.level)+' на каждое упражнение. Разминка и дыхание '+(plan.level===1?'выполняются целиком.':'разделены на короткие серии.')+' Вес не увеличивается автоматически.'
+  $('#timeParts').innerHTML=`<div class="partsBar"><i style="width:${work/total*100}%"></i><i style="width:${rest/total*100}%"></i><i style="width:${change/total*100}%"></i></div>
+   <div class="partLabels"><span>Движения <b>${clock(work)}</b></span><span>Отдых <b>${clock(rest)}</b></span><span>Переходы <b>${clock(change)}</b></span></div>
+   <p>Расчёт по темпу тренера 1×, включая смену сторон. Дополнительные паузы увеличат время.</p>`
+  const hints=[]
+  if(has(46))hints.push(rowNote)
+  else if(has(41))hints.push(hingeNote)
+  else if(has(21))hints.push('Для спины можно выбрать тягу одной или двух гантелей, если специалист разрешил нагрузку в наклоне.')
+  if(has(55))hints.push('Присед только без веса и до удобной глубины. Если коленям некомфортно, выберите контроль коленей.')
+  if(has(29))hints.push('Мост выполняйте только с разрешения специалиста.')
+  if(plan.items.some(x=>crunchId(x.i)))hints.push(crunchNote)
+  if(has(9))hints.push('Если места по бокам мало, для плеч выберите подъём перед собой.')
+  if(mat)hints.push('Убедитесь, что можете спокойно лечь и встать.')
+  $('#planHint').textContent=hints.join(' ')
+  $('#kitLine').textContent='Подготовьте стену'+(upper?', гантели подходящего веса':'')+(mat?' и коврик':'')+'.'
+ }
+ modal.querySelectorAll('select,input').forEach(el=>el.onchange=preview)
+ preview()
+ modal.showModal()
+ $('.setupScroll').scrollTop=0
+ if(review&&matchMedia('(max-width: 800px)').matches) $('.setupScroll').scrollTop=$('.setupPlan').offsetTop
+}
+function prepare(j,review=false){
+ if(data.active&&!review)return show('<h2>Есть незавершённое занятие</h2>'+B('Вернуться','run()')+closeBtn)
+ if(isProgram(j))return programSetup(j,review)
  const has=i=>getPlan(j).items.some(x=>x.i===i),rows=has(46)
  let t=getPlan(j),kneel=t.items.some(x=>x.i===44),floor=kneel||t.items.some(x=>matIds.includes(x.i))
  show(`<h2>${esc(t.name)}</h2><div class="note">${safe}</div>
  <p>${t.items.some(x=>withWeights.includes(x.i))?'Начните без гантелей. Под моделью можно выбрать «Без веса». ':''}Двигайтесь плавно. Если трудно дышать или теряете равновесие, остановитесь.</p>
  ${j===-1?'<p>'+postureNote+'</p>':''}
- ${j>=0&&j<programs.length?'<label>Нагрузка<select id="level"><option>Старт · по одному подходу</option><option>Полный план · 1–2 подхода</option></select></label>':''}
  ${rows||has(41)||has(42)?`<label>${rows?'Тяга для спины':'Спина и руки'}<select id="incline"><option value="0">Стоя без наклона</option><option value="1">Одна рука · опора на стену</option>${rows?'<option value="2">Две гантели · в наклоне</option>':''}</select></label><p id="planHint" class="muted"></p>`:''}
- ${j===0||j===1?`<label>Бицепс<select id="armChoice">${exerciseOptions(j===0?[5,51,10,52,53]:[10,52,51,53,5])}</select></label>`:''}
- ${floor?`<label>Положение<select id="floor"><option>${j===-1?'Растяжка стоя у стены':'Без перехода на пол'}</option><option ${!kneel&&(j>=programs.length||j===-2)?'selected':''}>${j===-1?'Растяжка с коленом на коврике':'С упражнениями на коврике'}</option></select></label><p class="muted">${kneel?'Если трудно подняться с коврика или колену некомфортно, выберите вариант стоя.':'Коврик выбирайте, только если можете безопасно лечь и подняться.'}${j===0||j===1?' На коврике — жим с локтями у боков и два упражнения на корпус.':''}</p>`:''}
- ${[0,1,-2].includes(j)?`<div id="absOptions"><label>Пресс на коврике<select id="absChoice">${exerciseOptions([j===0?35:36,50,48,49])}</select></label></div>`:''}
+ ${floor?`<label>Положение<select id="floor"><option>${j===-1?'Растяжка стоя у стены':'Без перехода на пол'}</option><option ${!kneel&&(j>=programs.length||j===-2)?'selected':''}>${j===-1?'Растяжка с коленом на коврике':'С упражнениями на коврике'}</option></select></label><p class="muted">${kneel?'Если трудно подняться с коврика или колену некомфортно, выберите вариант стоя.':'Коврик выбирайте, только если можете безопасно лечь и подняться.'}</p>`:''}
+ ${j===-2?`<div id="absOptions"><label>Пресс на коврике<select id="absChoice">${exerciseOptions([j===0?35:36,50,48,49])}</select></label></div>`:''}
  <p class="note" id="absWarning" hidden>${crunchNote}</p>
  ${j>=programs.length&&t.items.some(x=>x.i===29)?'<div class="note">Мост — только с разрешения специалиста.</div>':''}
  <details><summary>Состав и отдых · <span id="planEstimate"></span></summary><div id="preview"></div></details>
@@ -635,19 +817,19 @@ function technique(i,session=false){
  <p class="benefit"><b>Чем полезно</b>${benefits[i]}${[21,23,28].includes(i)?' Тело остаётся неподвижным. Золотая подсветка показывает, когда напрячь мышцы.':''}</p>
  <ol>${e[3].split('|').map(s=>'<li>'+s+'</li>').join('')}</ol>
  <p><b>Дыхание</b>${e[4]}</p><p><b>На что обратить внимание</b>${e[5]}</p><p id="easyTip"><b>Как упростить</b>${e[6]}</p>
- ${i===46?'':hingeId(i)?'<p class="note">'+hingeNote+'</p>':withWeights.includes(i)?'<p class="note">'+([9,51,52,53].includes(i)?'Сначала без веса. Если техника сохраняется, попробуйте до 3 кг на руку. При боли остановитесь.':weightNote)+'</p>':''}</div>`
+ ${i===46?'':hingeId(i)?'<p class="note">'+hingeNote+'</p>':withWeights.includes(i)?'<p class="note">'+([9,51,52,53,56,57].includes(i)?'Сначала без веса. Если техника сохраняется, попробуйте до 3 кг на руку. При боли остановитесь.':weightNote)+'</p>':''}</div>`
 }
 let labPage=0,groupIndex=0
 const groups=[
  ['Все упражнения',available],
  ['Спина и лопатки',[46,41,32,8,21,22,33,12]],
- ['Плечи',[1,9,12,14,21,22]],
- ['Грудь и трицепс',[3,4,23,24,42,33]],
+ ['Плечи',[1,56,9,12,14,21,22]],
+ ['Грудь и трицепс',[3,54,4,57,23,24,42,33]],
  ['Бицепс и предплечья',[5,51,53,10,52,19]],
  ['Пресс и поясница',[38,48,49,50,6,35,36,37,13,39,40,16,26,31,7,29]],
- ['Ноги и ягодицы',[47,0,2,11,15,17,18,28,29,40,44,45]],
+ ['Ноги и ягодицы',[47,55,0,2,11,15,17,18,28,29,40,44,45]],
  ['Шея',[30,34]],
- ['Гантели',[46,41,4,42,5,51,53,10,52,9]]
+ ['Гантели',[46,41,4,57,42,5,51,53,10,52,56,9]]
 ]
 const postureSet=[30,44,45,34,31,16,22,8,21,33,1,7,26,28,29]
 function openLab(n){
@@ -670,7 +852,7 @@ function refreshLab(){
  })
 }
 function group(n){groupIndex=n;selected=groups[n][1][0];refreshLab()}
-const mobileNames={49:'Скручивание у стены',51:'Сгибание с разворотом',53:'Сгибание с паузой',37:'Рука и пятка по диагонали',41:'Тяга одной рукой',42:'Трицепс · рука назад',46:'Тяга двух гантелей',44:'Растяжка бедра с колена',45:'Растяжка бедра стоя'}
+const mobileNames={54:'Отжимания с паузой',55:'Мини-присед у стены',56:'Подъём рук по очереди',57:'Узкий жим на полу',49:'Скручивание у стены',51:'Сгибание с разворотом',53:'Сгибание с паузой',37:'Рука и пятка по диагонали',41:'Тяга одной рукой',42:'Трицепс · рука назад',46:'Тяга двух гантелей',44:'Растяжка бедра с колена',45:'Растяжка бедра стоя'}
 function lab(){
  const menu='<div class="labMenu">'+['Тело','Осанка','Лицо'].map((s,n)=>B(s,'openLab('+n+')','',labPage===n?'dark':'')).join('')+'</div>'
  if(labPage===2)return menu+facePage()
@@ -877,7 +1059,7 @@ function saveDraft(){if(!valid({...data,custom:[draft]}))return toast('Пров�
 function stats(){
 let first=new Date(month.getFullYear(),month.getMonth(),1),offset=(first.getDay()+6)%7,w=data.weights,lo=Math.min(...w.map(a=>a.value)),hi=Math.max(...w.map(a=>a.value))
 let points=w.map((a,i)=>[10+380*i/Math.max(1,w.length-1),hi==lo?60:110-(a.value-lo)/(hi-lo)*100])
-return `<div class="split"><div class="panel stack"><div class="between">${B('‹','shiftMonth(-1)')}<h3>${month.toLocaleDateString('ru',{month:'long',year:'numeric'})}</h3>${B('›','shiftMonth(1)')}</div>${cells(shifted(first,-offset),Math.ceil((offset+new Date(month.getFullYear(),month.getMonth()+1,0).getDate())/7)*7)}<p>Дни с выполненными подходами выделены тёмным.</p></div><div class="panel stack"><div class="between"><h2>Вес · ${latest()} кг</h2>${B('Записать','weigh()','plus')}</div><svg viewBox="0 0 400 120" width="100%"><path stroke="#ccc" d="M0 10H400M0 60H400M0 110H400"/><polyline points="${points.join(' ')}" fill="none" stroke="#292d32" stroke-width="3"/>${points.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4"/>').join('')}</svg><details><summary>Записи · ${w.length}　 Изменение ${+(latest()-w[0].value).toFixed(1)} кг</summary>${w.slice().reverse().map(a=>'<p>'+a.date+' · '+a.value+' кг</p>').join('')}</details></div></div>${data.face?.length?'<section class="panel shorts"><details><summary>Лицо · занятий за всё время — '+data.face.length+'</summary><p class="muted">Отдельно от недельной цели тренировок.</p>'+data.face.slice().reverse().map(d=>'<p>'+(typeof d==='string'?d+' · '+pastBlocks[0]:d.date+' · '+(d.edition===2||d.block>=pastBlocks.length?faceBlocks:pastBlocks)[d.block])+' · 90 с</p>').join('')+'</details></section>':''}<section class="panel stack" style="margin-top:16px"><h2>История · ${data.history.length}</h2>${data.history.slice().reverse().map(h=>`<details class="line"><summary>${h.date} · ${esc(h.name)} · ${clock(h.seconds)} · ${count(h)} подх. · ${h.complete?'Завершено':'Частично'}</summary>${h.items.map((x,i)=>'<p>'+exercises[x.i][0]+' · '+h.done[i]+' × '+dose(x.i,x.reps)+'</p>').join('')}</details>`).join('')||'Здесь появятся результаты занятий.'}</section>`
+return `<div class="split"><div class="panel stack"><div class="between">${B('‹','shiftMonth(-1)')}<h3>${month.toLocaleDateString('ru',{month:'long',year:'numeric'})}</h3>${B('›','shiftMonth(1)')}</div>${cells(shifted(first,-offset),Math.ceil((offset+new Date(month.getFullYear(),month.getMonth()+1,0).getDate())/7)*7)}<p>Дни с выполненными подходами выделены тёмным.</p></div><div class="panel stack"><div class="between"><h2>Вес · ${latest()} кг</h2>${B('Записать','weigh()','plus')}</div><svg viewBox="0 0 400 120" width="100%"><path stroke="#ccc" d="M0 10H400M0 60H400M0 110H400"/><polyline points="${points.join(' ')}" fill="none" stroke="#292d32" stroke-width="3"/>${points.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4"/>').join('')}</svg><details><summary>Записи · ${w.length}　 Изменение ${+(latest()-w[0].value).toFixed(1)} кг</summary>${w.slice().reverse().map(a=>'<p>'+a.date+' · '+a.value+' кг</p>').join('')}</details></div></div>${data.face?.length?'<section class="panel shorts"><details><summary>Лицо · занятий за всё время — '+data.face.length+'</summary><p class="muted">Отдельно от недельной цели тренировок.</p>'+data.face.slice().reverse().map(d=>'<p>'+(typeof d==='string'?d+' · '+pastBlocks[0]:d.date+' · '+(d.edition===2||d.block>=pastBlocks.length?faceBlocks:pastBlocks)[d.block])+' · 90 с</p>').join('')+'</details></section>':''}<section class="panel stack" style="margin-top:16px"><h2>История · ${data.history.length}</h2>${data.history.slice().reverse().map(h=>`<details class="line"><summary>${h.date} · ${esc(h.name)} · ${h.level?levels[h.level-1]+' · ':''}${clock(h.seconds)} · ${count(h)} подх. · ${h.complete?'Завершено':'Частично'}</summary>${h.items.map((x,i)=>'<p>'+exercises[x.i][0]+' · '+h.done[i]+' × '+dose(x.i,x.reps)+'</p>').join('')}</details>`).join('')||'Здесь появятся результаты занятий.'}</section>`
 }
 function shiftMonth(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);go(4)}
 const weightField=()=>field('weight','Вес, кг',latest(),20,500,.1)
@@ -912,38 +1094,82 @@ window.addEventListener('pagehide',()=>{freeze();if(faceRun){pauseFace();faceInf
 window.addEventListener('pageshow',()=>{if(tab===6&&paused&&data.active)renderSession()})
 function run(){last=Date.now();paused=false;save();renderSession()}
 let readView=null
+function restMore(){
+ const a=data.active
+ if(!a||paused||!a.rest)return
+ a.rest=Math.min(600,a.rest+30)
+ $('#remaining').textContent=clock(a.rest);save()
+}
+function startAfterRest(){
+ const a=data.active
+ if(!a||paused||!a.rest)return
+ a.rest=0;last=Date.now();save();renderSession(true)
+}
 function renderSession(startSet=false){
- const view=tab===6?readView?.():null
- head(6)
  let a=data.active,x=a.items[a.pos],i=x.i
- const progress=100*(a.pos+a.done[a.pos]/x.sets)/a.items.length
- const controls=paused?B('Продолжить','run()','play','big dark'):a.rest?B('Готов, продолжить','data.active.rest=0;save();renderSession(true)','play','big dark'):B(perSide(i)?'Обе стороны готовы':'Завершить подход','advance(false)','','big dark')+B('Пропустить упражнение','advance(true)')
+ const view=tab===6&&readView?.().pos===a.pos?readView():null
+ head(6)
+ const split=x.swap>0&&perSide(i),second=split&&!!a.firstSide
+ const repeat=a.done[a.pos]+1<x.sets,more=a.pos+1<a.items.length
+ const waiting=second?'Смена стороны':a.done[a.pos]?'Отдых':'Переход'
+ const progress=100*(a.pos+(a.done[a.pos]+(second?.5:0))/x.sets)/a.items.length
+ const action=split&&!second?'Готово · сменить сторону':perSide(i)&&!split?'Обе стороны готовы':'Готово'
+ const controls=paused?B('Продолжить','run()','play','big dark'):a.rest?B(second?'Начать вторую сторону':'Начать подход','startAfterRest()','play','big dark')+B('+30 с','restMore()'):B(action,'advance(false)','','big dark')+B('Пропустить упражнение','advance(true)')
+ const amount=split?(stretchId(i)?(x.reps>1?x.reps+' × ':'')+'10 с':x.reps+' повт.') :dose(i,x.reps)
+ const nextLabel=split&&!second?'Смена стороны · '+x.swap+' с':repeat?'Отдых '+x.rest+' с · подход '+(a.done[a.pos]+2)+' из '+x.sets:more?exercises[a.items[a.pos+1].i][0]+' · через '+nextRest(x,false)+' с':'Итоги занятия'
+ const prompt=second?'Выполните вторую сторону.':alternating(i)?(i===0?'Считайте каждый шаг.':'Чередуйте стороны. Каждый раз считайте один повтор.'):split?'Сначала выполните одну сторону.':perSide(i)?'Выполните обе стороны.':cycles.includes(i)?'Один вдох и выдох — один цикл.':'Считайте полные повторы.'
+ const nextUp=a.rest?(second?'Смените сторону.':a.done[a.pos]?'Отдохните перед следующим подходом.':'Подготовьтесь к следующему упражнению.')+' По сигналу начинайте в своём темпе.':prompt+' Нажмите «'+action+'», когда закончите.'
  main.innerHTML=`
  <div class="sessionbar between">
-  <div class="row">${B('','go(0)','home','square','На главную с сохранением занятия')}<div class="sessionName">${esc(a.name)}</div></div>
+  <div class="row">${B('','go(0)','home','square','На главную с сохранением занятия')}<div class="sessionName">${esc(a.name)}${a.level?'<small>'+levels[a.level-1]+' · план ≈ '+minutes(a)+' мин</small>':''}</div></div>
   <div class="row"><b id="elapsed">${clock(a.seconds)}</b>${B(paused?'Продолжить':'Пауза',paused?'run()':'freeze();renderSession()',paused?'play':'pause')+B('Закончить','endEarly()')}</div>
  </div>
  <div class="track"><div style="width:${progress}%"></div></div>
  <div class="session">
-  <div class="planTitle"><small>${paused?'На паузе · ':''}${a.rest?'Далее · ':''}${stageName(x)?stageName(x)+' · ':''}Упражнение ${a.pos+1} из ${a.items.length}</small>
+  <div class="planTitle"><small>${paused?'На паузе · ':''}${stageName(x)?stageName(x)+' · ':''}Упражнение ${a.pos+1} из ${a.items.length}</small>
   <h2>${exercises[i][0]}</h2>
-  <div class="between"><h3>Подход ${a.done[a.pos]+1} из ${x.sets}　·　${dose(i,x.reps)}</h3>
-  ${a.rest?'<strong class="remaining">Отдых <span id="remaining">'+clock(a.rest)+'</span></strong>':''}</div></div>
+  <div class="between"><h3>Подход ${a.done[a.pos]+1} из ${x.sets} · ${amount}${split?' · сторона '+(second?2:1)+'/2':''}</h3>
+  ${a.rest?'<strong class="remaining">'+waiting+' <span id="remaining">'+clock(a.rest)+'</span></strong>':''}</div>
+  <p class="sessionHint">${paused?'Занятие сохранено.':nextUp}</p></div>
   ${stage(i)}
   <div class="sessionControls stack"><div class="actions">${controls}</div>
+  ${!a.rest&&!paused?'<div class="sessionNext"><small>Затем</small>'+nextLabel+'</div>':''}
   <p class="note">${a.pos>0&&matIds.includes(a.items[a.pos-1].i)&&!matIds.includes(i)?'Не спешите вставать с коврика. ':''}При боли или головокружении остановитесь. Отдыхайте столько, сколько нужно.</p>
   ${technique(i,true)}</div>
  </div>`
- if(startSet&&view?.pos===a.pos)view.phase=0
- model(i,paused,view?.pos===a.pos?view:null)
+ if(view){
+  if(startSet)view.phase=0
+  if(second&&view.workSide===a.firstSide){view.workSide*=-1;view.angle*=-1;view.phase=0}
+ }
+ model(i,paused,view)
+ if(second)$('.mirror').disabled=true
  if(paused){const b=$('.stage .actions button');b.disabled=true;b.innerHTML=icon('pause')}
 }
-function advance(skip){tick();let a=data.active,x=a.items[a.pos];if(skip||++a.done[a.pos]===x.sets)a.pos++
-if(a.pos===a.items.length)return finish()
-a.rest=skip?0:x.rest;save();renderSession(!a.rest)}
+function advance(skip){
+ const a=data.active
+ if(!a||paused||a.rest)return
+ tick()
+ const x=a.items[a.pos]
+ if(!skip&&x.swap&&perSide(x.i)&&!a.firstSide){
+  a.firstSide=readView().workSide
+  a.rest=x.swap
+ }else{
+  const repeat=!skip&&++a.done[a.pos]<x.sets
+  if(repeat&&a.firstSide){
+   const state=readView()
+   state.workSide=a.firstSide;state.angle*=-1;state.phase=0
+   readView=()=>state
+  }
+  delete a.firstSide
+  if(!repeat)a.pos++
+  if(a.pos===a.items.length)return finish()
+  a.rest=skip?0:nextRest(x,repeat)
+ }
+ last=Date.now();save();renderSession(!a.rest)
+}
 function endEarly(){let was=paused;freeze();if(confirm('Закончить занятие? Выполненные подходы сохранятся.'))finish();else if(!was)run()}
-function finish(){let a=data.active;paused=true;data.active=null;a.date=day();a.complete=a.items.every((x,i)=>a.done[i]===x.sets);let n=count(a);if(n)data.history.push(a);save();head(7)
-main.innerHTML=`<section class="result stack" style="margin-top:32px"><div class="mono lime">SESSION / ${a.date}</div><h1>${a.complete?'Тренировка завершена':n?'Часть плана выполнена':'Занятие окончено'}</h1><h2>${esc(a.name)}</h2><div class="display">${clock(a.seconds)}</div><h3>Подходов · ${n}　 Повторов · ${a.items.reduce((s,x,i)=>s+a.done[i]*x.reps*(perSide(x.i)?2:1),0)}</h3><p>${n?'Результат добавлен в историю.':'Без выполненных подходов запись не создаётся.'}</p><div class="actions">${B('На главную','go(0)')+B('Статистика','go(4)','chart')}</div></section>`}
+function finish(){let a=data.active;delete a.firstSide;paused=true;data.active=null;a.date=day();a.complete=a.items.every((x,i)=>a.done[i]===x.sets);let n=count(a);if(n)data.history.push(a);save();head(7)
+main.innerHTML=`<section class="result stack" style="margin-top:32px"><div class="mono lime">SESSION / ${a.date}</div><h1>${a.complete?'Тренировка завершена':n?'Часть плана выполнена':'Занятие окончено'}</h1><h2>${esc(a.name)}</h2>${a.level?'<p>'+levels[a.level-1]+' уровень · план ≈ '+minutes(a)+' мин</p>':''}<div class="display">${clock(a.seconds)}</div><h3>Подходов · ${n}　 Повторов · ${a.items.reduce((s,x,i)=>s+a.done[i]*x.reps*(perSide(x.i)?2:1),0)}</h3><p>${n?'Результат добавлен в историю.':'Без выполненных подходов запись не создаётся.'}</p><div class="actions">${B('На главную','go(0)')+B('Статистика','go(4)','chart')}</div></section>`}
 // Самостоятельная 3D-сцена. Метры, Y вверх, Z вперёд. Буфер глубины и затенение по вершинам.
 const {sin,cos,sqrt,PI,max,min,hypot}=Math
 const plus=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]]
@@ -965,7 +1191,7 @@ function motion(b){still=!still;b.innerHTML=icon(still?'play':'pause');b.title=s
 function slow(b){speed=speed==1?.5:1;b.textContent=speed==1?'1×':'0.5×'}
 function model(id,frozen=false,view=null){
  stopModel()
- const canvas=$('canvas'),ctx=canvas.getContext('2d'),lying=matIds.includes(id),crunch=crunchId(id),row=id===46,hinge=hingeId(id),stretch=stretchId(id),wall=hinge||id===47||id===45||[0,2,3,11,15,17,18,22,24,26,28,33,39,40].includes(id)
+ const canvas=$('canvas'),ctx=canvas.getContext('2d'),lying=matIds.includes(id),crunch=crunchId(id),row=id===46,hinge=hingeId(id),stretch=stretchId(id),wall=hinge||id===54||id===55||id===47||id===45||[0,2,3,11,15,17,18,22,24,26,28,33,39,40].includes(id)
  const cues={
   0:['Шаг левой','Шаг правой'],
   1:['Плечи вверх и назад','Опустите плечи'],
@@ -1005,7 +1231,11 @@ function model(id,frozen=false,view=null){
   50:['Ладонь к бедру','Расслабьте руку'],
   51:['Разворот левой','Разворот правой'],
   52:['Левая к центру','Правая к центру'],
-  53:['Согните руки','Опускайте медленно'], 
+  53:['Согните руки','Опускайте медленно'],
+  54:['К стене за 3 с','Оттолкнитесь за 2 с'],
+  55:['Таз немного назад','Плавно встаньте'],
+  56:['Левая рука вперёд','Правая рука вперёд'],
+  57:['Ладони друг к другу','Локти у боков'], 
   39:['Смените опору','Смените опору'],38:['Свободный вдох','Мягко напрягите живот'],21:['Мягко надавите','Отпустите'],23:['Сожмите ладони','Отпустите'],26:['Плавный вдох','Спокойный выдох'],28:['Напрягите ягодицы','Отпустите'],30:['Голову чуть назад','В исходное положение'],31:['Уменьшите прогиб','Расслабьтесь'],34:['Малый кивок','Расслабьтесь']}
  const cue=$('#cue')
  const surface=document.createElement('canvas'),ink=surface.getContext('2d')
@@ -1013,7 +1243,8 @@ function model(id,frozen=false,view=null){
  let workSide=view?.workSide??1
  let phase=0,then=0,drag,W,H,displayH,scale,image,buffer,depth,ca,sa,ct,st,center,old='',quality=1
  angle=lying?1.21:id===11?-2.64:id===0?-.68:id===18?-1.98:wall?-1.13:[5,8,10,14].includes(id)?-.63:-.36
- if(id===4)angle=-.87
+ if(id===4||id===57)angle=-.87
+ if(id===56)angle=-.69
  if(crunch)angle=-1.27
  if(id===50)angle=-1.08
  if(id===51||id===53)angle=-.56
@@ -1031,8 +1262,12 @@ function model(id,frozen=false,view=null){
  if([20,25,27,32].includes(id))angle=-1.02
  if(id===28)angle=2.65
  if(id===8)angle=2.32;if(id===2||id===17)angle=-2.08
- tilt=id===4?.42:crunch?.21:id===46?.16:id===44?.16:id===35?.82:id===30||id===34?.02:lying?(id===31?.14:.33):.105;speed=1;zoom=1;still=false;heavy=false;loaded=withWeights.includes(id);easier=false;highlight=false
+ tilt=id===4||id===57?.42:crunch?.21:id===46?.16:id===44?.16:id===35?.82:id===30||id===34?.02:lying?(id===31?.14:.33):.105;speed=1;zoom=1;still=false;heavy=false;loaded=withWeights.includes(id);easier=false;highlight=false
  if(tab===6){
+  if(!view&&perSide(id)&&data.active.firstSide){
+   workSide=-data.active.firstSide
+   if(workSide===-1)angle=-angle
+  }
   const pos=data.active.pos
   readView=()=>({pos,workSide,phase,angle,tilt,zoom,speed,highlight,still,option:$('.variant').selectedIndex})
   if(view){
@@ -1161,7 +1396,7 @@ function model(id,frozen=false,view=null){
    scale=min(H/(neck?.594:.476),W/.425)*zoom
    portrait3D(k,phase)
   }else{
-  center=id===49?[0,.374,-.16]:row?[0,-.135,.06]:id===44?[0,-.22,0]:hinge?[0,-.095,.145]:id===45?[0,-.045,.07]:id===30?[0,.71,.02]:id===34?[0,.196,-.724]:lying?[0,.354,-.03]:[0,.022,wall?([3,24,26,33,39,40].includes(id)?.41:.215):.032]
+  center=id===49?[0,.374,-.16]:row?[0,-.135,.06]:id===44?[0,-.22,0]:hinge?[0,-.095,.145]:id===45?[0,-.045,.07]:id===30?[0,.71,.02]:id===34?[0,.196,-.724]:lying?[0,.354,-.03]:[0,.022,wall?([3,24,26,33,39,40,54].includes(id)?.41:.215):.032]
   scale=min(displayH/(lying?1.78:2.27),W/(lying?2.32:id===9?1.98:1.6))*zoom
   if(id===30||id===34)scale=min(displayH/.76,W/.96)*zoom
   if(id===35)scale=min(displayH/2.18,W/2.04)*zoom
@@ -1176,11 +1411,11 @@ function model(id,frozen=false,view=null){
    const effort=[21,23,28].includes(id)?cos(phase)<.16:sin(phase)>=0
    const u=phase/(2*PI)
    const step=easier&&(crunch||id===50)?cues[38][effort?0:1]:id===53?(u<2/7?'Согните руки':u<3/7?'До прямого угла':u<5/7?'Пауза · '+Math.ceil(5-u*7)+' с':'Опустите к бёдрам'):
-    id===50&&u>=.32&&u<.68?'Мягкое давление':crunch&&u>=.4&&u<.57?'Короткая пауза':
+    id===54&&u>=.5&&u<2/3?'Пауза · 1 с':id===50&&u>=.32&&u<.68?'Мягкое давление':crunch&&u>=.4&&u<.57?'Короткая пауза':
     row&&phase>=.78*PI&&phase<1.08*PI?'Сведите лопатки':id===39?(Math.abs(sin(phase))>.56?(sin(phase)>0?'Опора на правую руку':'Опора на левую руку'):'Обе руки на стене'):easier&&(id===5||id===14)?(effort?'Левая рука':'Правая рука'):cues[id][effort?0:1];if(cue.textContent!==step)cue.textContent=step
   }
-  let floor=lying?0:-1,wallZ=hinge?.792:id===45?.605:id===3?(easier?.79:.92):id===24?(easier?.778:.866):id===22?.508:[26,33].includes(id)?(easier?.77:.878):id===39||id===40?.741:.574
-  if(hinge||id===45||id===47)plane([[-.48,-1,wallZ],[.48,-1,wallZ],[.48,.67,wallZ],[-.48,.67,wallZ]],'#858b9019','#73757578')
+  let floor=lying?0:-1,wallZ=hinge?.792:id===45?.605:id===3||id===54?(easier?.79:.92):id===24?(easier?.778:.866):id===22?.508:[26,33].includes(id)?(easier?.77:.878):id===39||id===40?.741:.574
+  if(hinge||id===45||id===47||id===55||id===54)plane([[-.48,-1,wallZ],[.48,-1,wallZ],[.48,.67,wallZ],[-.48,.67,wallZ]],'#858b9019','#73757578')
   if(id===21)plane([[-.53,-1,-.155],[.53,-1,-.155],[.53,1,-.155],[-.53,1,-.155]],'#858b9019','#73757578')
   if(id===44)plane([[-.38,-1,-.76],[.38,-1,-.76],[.38,-1,.76],[-.38,-1,.76]],'#595a57','#363735')
   const matEnd=id===49&&!easier?.57:1.08
@@ -1410,23 +1645,23 @@ function model(id,frozen=false,view=null){
   const sec=phase%(2*PI)*7/PI
   const pull=phase/(2*PI)
   const pulse=(rise,fall)=>(1-cos(PI*min(1,pull/rise,(1-pull)/fall)))*.5
-  const t=crunch?pulse(.4,.43):id===50?pulse(.32,.32):row?.5-.5*cos(PI*min(1,pull/.39,(1-pull)/.46)):stretch?(1-cos(PI*min(1,sec/2,(14-sec)/2)))*.5:(1-cos(phase))*.5,f=t*reduction,force=min(1,t*1.84)*reduction
+  const t=id===54?pulse(.5,1/3):crunch?pulse(.4,.43):id===50?pulse(.32,.32):row?.5-.5*cos(PI*min(1,pull/.39,(1-pull)/.46)):stretch?(1-cos(PI*min(1,sec/2,(14-sec)/2)))*.5:(1-cos(phase))*.5,f=t*reduction,force=min(1,t*1.84)*reduction
   const porcelain=[198,191,179],ink=[29,32,38],trouser=suit?[52,57,67]:sport?[38,43,49]:[48,49,53]
   const pearl=[228,228,222],steel=[154,156,156],gold=[199,164,107],black=[22,21,22],tie=[108,37,42]
   const shirt=suit?[50,57,69]:sport?[227,226,221]:[62,65,70],sleeve=suit?pearl:shirt
   const active=[223,143,65],iso=[21,23,28].includes(id)
   // В статических упражнениях изменение цвета показывает напряжение без движения суставов.
   const lit=(on,c)=>!on?c:iso?mix(c,active,(highlight?.33:0)+(highlight?.67:.74)*force):highlight?active:c
-  const brace=id===16,breath=id===7||brace||id===26||id===38,press=[3,4,23,24].includes(id)
+  const brace=id===16,breath=id===7||brace||id===26||id===38,press=[3,4,23,24,54,57].includes(id)
   const bridge=id===29?.148*f:0,rollPelvis=id===31?.116*f:stretch?.068*f:0
   const spineAngle=Math.asin(bridge/.538)
   const stabilize=[26,33,39,40].includes(id)
-  const lean=row?.765:hinge?.60:id===3?(easier?.087:.177)+.226*f:id===24?(easier?.084:.145)+.185*f:[39,40].includes(id)?.062:stabilize?(easier?.073:.151)+(id===33?.022*(1-f):0):0,axis=[0,cos(lean),sin(lean)]
+  const lean=id===55?.17*f:row?.765:hinge?.60:id===3||id===54?(easier?.087:.177)+.226*f:id===24?(easier?.084:.145)+.185*f:[39,40].includes(id)?.062:stabilize?(easier?.073:.151)+(id===33?.022*(1-f):0):0,axis=[0,cos(lean),sin(lean)]
   const raise=id===2?.059*f:0,roll=id===15?.27*f:0
   let up=lying?[0,-sin(spineAngle),-cos(spineAngle)]:axis,forward=lying?[0,cos(spineAngle),-sin(spineAngle)]:[0,-sin(lean),cos(lean)]
   const sway=[0,11,17,18,40].includes(id)?-.053*sin(phase)*Math.abs(sin(phase)):0
   const kneeAngle=.045+.195*f
-  const base=id===47?[0,.856*(cos(kneeAngle)-1),-.029*f]:row?[0,-.057,-.177]:hinge?[0,-.06,-.113]:id===44?[0,-.45-.003*f,.05*f]:id===45?[0,-.035,.012+.039*f]:lying?[0,.14+bridge,-.538*(1-cos(spineAngle))]:[sway,(.91-raise*.18)*cos(lean)-.91+raise,(.91-raise*.18)*sin(lean)+raise*.68]
+  const base=id===55?[0,-.079*f,-.118*f]:id===47?[0,.856*(cos(kneeAngle)-1),-.029*f]:row?[0,-.057,-.177]:hinge?[0,-.06,-.113]:id===44?[0,-.45-.003*f,.05*f]:id===45?[0,-.035,.012+.039*f]:lying?[0,.14+bridge,-.538*(1-cos(spineAngle))]:[sway,(.91-raise*.18)*cos(lean)-.91+raise,(.91-raise*.18)*sin(lean)+raise*.68]
   // Мягкая дуга грудного отдела. Таз и нижняя часть спины остаются на коврике.
   const bendTorso=crunch?.275*f:0
   const curved=(x,y,z=0)=>{
@@ -1506,12 +1741,12 @@ function model(id,frozen=false,view=null){
    if(id===47){
     ankle=[s*.137,-.91,0]
     knee=plus(mix(hip,ankle,.5),[0,0,.428*sin(kneeAngle)])
-   }else if(row||hinge||stretch){
+   }else if(row||hinge||stretch||id===55){
     const rear=s===workSide
     if(id===44&&rear){
      knee=[s*.12,-.931,0];ankle=[s*.12,-.93,-.428];pitch=-PI+.165
     }else{
-     if(row)ankle=[s*.152,-.91,0]
+     if(row||id===55)ankle=[s*.152,-.91,0]
      else if(hinge)ankle=[s*.163,-.91,rear?-.262:.135]
      else if(id===44)ankle=[s*.137,-.91,.457]
      else{
@@ -1563,7 +1798,7 @@ function model(id,frozen=false,view=null){
     if(id===15){pitch=roll;ankle[1]-=.015*f}
    }
    const sideOf=(i,n)=>sin((i+.5)*2*PI/n)
-   const thigh=(j,i,n)=>lit((id===47&&j<6&&sideOf(i,n)>.07)||(stretch&&s===workSide&&j<3&&sideOf(i,n)>.12)||j<6&&([17,29].includes(id)?sideOf(i,n)<.15:[0,6,13].includes(id)&&sideOf(i,n)>-.05),trouser)
+   const thigh=(j,i,n)=>lit(((id===47||id===55)&&j<6&&sideOf(i,n)>.07)||(stretch&&s===workSide&&j<3&&sideOf(i,n)>.12)||j<6&&([17,29].includes(id)?sideOf(i,n)<.15:[0,6,13].includes(id)&&sideOf(i,n)>-.05),trouser)
    const shin=(j,i,n)=>lit(j>1&&j<6&&((id===2&&sideOf(i,n)<.12)||(id===15&&sideOf(i,n)>.14)),sport?porcelain:trouser)
    limb(hip,knee,[[0,.092,.105],[.16,.106,.115],[.31,.104,.111],[.5,.095,.101],[.73,.08,.086],[.89,.065,.074],[1.07,.061,.066],[1.13,0]],sport?(j,i,n)=>lit(thigh(j,i,n)===active,porcelain):thigh,18)
    if(sport)limb(hip,knee,[[-.11,.09,.105],[.07,.111,.121],[.37,.111,.119],[.6,.103,.112],[.635,.104,.112],[.64,.081,.088]],(j,i,n)=>j===5?pearl:thigh(j,i,n),18)
@@ -1588,12 +1823,13 @@ function model(id,frozen=false,view=null){
     const normal=unit(sub(pole,mul(axis,dot(pole,axis))))
     return plus(sh,plus(mul(axis,reach),mul(normal,sqrt(max(0,L*L-reach*reach)))))
    }
-   if(id===4){
+   if(id===4||id===57){
     // Жим. Локти у коврика в нижней точке, запястья над локтями.
     const a=-.255+1.686*f
-    el=plus(sh,[s*.158*cos(a),.316*sin(a),.274*cos(a)])
+    const planeAngle=id===57?.21:PI/6
+    el=plus(sh,[s*.316*sin(planeAngle)*cos(a),.316*sin(a),.316*cos(planeAngle)*cos(a)])
     hand=plus(el,[-s*.045*f,.336-.004*f,.012*f])
-    palmAxis=unit([1,0,-s*.16])
+    palmAxis=id===57?Z:unit([1,0,-s*.16])
    }else if(id===48){
     hand=[s*.2,.31+.122*f,.062+.018*f]
     el=elbowTo(hand,[s*.62,-1,0])
@@ -1648,9 +1884,9 @@ function model(id,frozen=false,view=null){
     handDir=Y;palmAxis=Z
    }else if(wall||brace){
     let x=id===24?.19:id===22?.231:.27
-    let y=hinge?.23:id===45?.434:id===22?.459+.37*f:id===24?.418:id===3?.483:stabilize?.524:.423
+    let y=hinge?.23:id===45?.434:id===22?.459+.37*f:id===24?.418:id===3||id===54?.483:stabilize?.524:.423
     hand=wall?[s*x,y,wallZ-.024-(id===39&&!easier?.024*q:0)]:T(s*.101,.344+inhale,.157+inhale)
-    el=id===39?elbowTo(hand,[s*.25,-1,0]):stabilize?plus(mix(sh,hand,.485),[s*.009,-.031,0]):elbowTo(hand,[s*(id===3?.67:id===24?.26:.34),-1,0],.319,.341)
+    el=id===39?elbowTo(hand,[s*.25,-1,0]):stabilize?plus(mix(sh,hand,.485),[s*.009,-.031,0]):elbowTo(hand,[s*(id===3||id===54?.67:id===24?.26:.34),-1,0],.319,.341)
     handDir=wall?Y:unit([-s,.12,0]);palmAxis=wall?X:Y
    }else if(id===36||id===37){
     const reach=(id===37?max(0,-s*sin(phase))**2*reduction:q)*(id===37?.91:1.08)
@@ -1660,15 +1896,15 @@ function model(id,frozen=false,view=null){
    }else if(lying){
     el=plus(sh,[s*.061,-.061,.307]);hand=plus(el,[s*.037,-.032,.327]);palmAxis=X
    }else{
-    const out=id===9?.123+1.07*f:id===5&&loaded?.15:.096
-    const front=id===14?1.176*(easier?q:f):id===9?.3*f:id===8?-.24*f:0
+    const out=id===56?.17:id===9?.123+1.07*f:id===5&&loaded?.15:.096
+    const front=id===56?1.18*q:id===14?1.176*(easier?q:f):id===9?.3*f:id===8?-.24*f:0
     el=plus(sh,[s*.312*sin(out),-.312*cos(out)*cos(front),.312*cos(out)*sin(front)])
     const bend=front+(id===5?2.04*(easier?q:f)+.21:id===10?2.14*q+.12:[8,12,19].includes(id)?1.545:.122)
     const rot=id===12?s*(.95*f-.18):0
     hand=plus(el,mul(unit([sin(out)*s+sin(bend)*sin(rot),-cos(out)*cos(bend),cos(out)*sin(bend)*cos(rot)]),.338))
     palmAxis=id===9?Z:id===5?X:id===19?[cos(PI*(f+(easier?.3:0))),s*sin(PI*(f+(easier?.3:0))),0]:unit(cross(X,sub(hand,el)))
    }
-   const deltoid=lit([1,9,12,14,21,22,46].includes(id),sleeve),upper=(j,i,n)=>lit(j<8&&(row?sideOf(i,n)>0:hinge?s===workSide&&(id===42?sideOf(i,n)<.05:sideOf(i,n)>0):[3,4,24].includes(id)?sideOf(i,n)<.12:[5,10,32,51,52,53].includes(id)&&sideOf(i,n)>-.08),sport?porcelain:sleeve)
+   const deltoid=lit([1,9,12,14,21,22,46,56].includes(id),sleeve),upper=(j,i,n)=>lit(j<8&&(row?sideOf(i,n)>0:hinge?s===workSide&&(id===42?sideOf(i,n)<.05:sideOf(i,n)>0):[3,4,24,54,57].includes(id)?sideOf(i,n)<.12:[5,10,32,51,52,53].includes(id)&&sideOf(i,n)>-.08),sport?porcelain:sleeve)
    const fore=lit([10,19,51,52].includes(id),suit||sport?porcelain:shirt)
    ball(sh,.094,.089,.097,deltoid,X,up,forward,16)
    limb(sh,el,[[-.18,.066,.074],[.02,.093,.095],[.18,.091,.092],[.325,.077,.08],[.48,.074,.081],[.625,.072,.077],[.79,.061,.064],[.93,.052,.054],[1.047,.045,.048],[1.11,0]],(j,i,n)=>j<=3?deltoid:upper(j,i,n),16)
